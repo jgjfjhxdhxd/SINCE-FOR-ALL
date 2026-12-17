@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملفي الشخصي | Since For All</title>
+<link rel="stylesheet" href="css/student.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script><script src="js/student.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">Since <span>For All</span></a><nav class="nav"><a href="index.html">الرئيسية</a><a href="courses.html">كل الكورسات</a><a href="my-courses.html">كورساتي</a><button class="btn secondary" type="button" onclick="logout()">تسجيل الخروج</button></nav></header>
+<main class="container" id="profileDashboard">
+  <section class="profile-hero panel">
+    <div><span class="eyebrow">لوحة الطالب الشخصية</span><h1>أهلًا، <span id="profileName">جارٍ تحميل اسمك…</span></h1><p id="profileStage" class="muted">جارٍ تحميل بيانات الصف والمسار…</p><p id="profileEmail" class="profile-email"></p></div>
+    <div class="wallet-card"><span>رصيد محفظتك</span><strong id="profileWallet">جارٍ التحميل…</strong><small>الرصيد المسجل في حسابك</small></div>
+  </section>
+  <section class="panel profile-edit"><div><h2>بيانات حسابك</h2><p class="muted">يمكنك تعديل الاسم الظاهر في ملفك الشخصي.</p></div><form id="accountForm" class="profile-edit-form"><div class="field"><label for="accountName">الاسم بالكامل</label><input id="accountName" required maxlength="100"></div><button class="btn" type="submit">حفظ الاسم</button></form></section>
+  <section class="dashboard-section"><div class="section-head"><div><h2>الكورسات المتاحة لك</h2><p class="muted">الكورسات المنشورة المطابقة لمرحلتك وصفك ومسارك، باستثناء ما اشتركت فيه بالفعل.</p></div></div><div class="grid" id="availableCourses"><div class="empty">جارٍ تحميل الكورسات…</div></div></section>
+  <section class="dashboard-section"><div class="section-head"><div><h2>الكورسات التي اشتركت فيها</h2><p class="muted">كل الكورسات المرتبطة باشتراكك الحالي.</p></div></div><div class="grid" id="enrolledCourses"><div class="empty">جارٍ تحميل اشتراكاتك…</div></div></section>
+</main>
+<footer class="footer">© Since For All · Mr. Ahmed Mohamed Saad</footer>
+</body></html>

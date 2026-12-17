@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تأكيد الحساب | Since For All</title>
+<link rel="stylesheet" href="css/student.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script><script src="js/supabase-client.js"></script>
+</head>
+<body><main class="container"><section class="form-wrap panel form-card" style="padding:clamp(20px,4vw,34px);text-align:center;margin-top:12vh">
+<div style="font-size:42px;color:var(--cyan);font-weight:900">✓</div>
+<h1>جارٍ تأكيد حسابك</h1><p id="callbackMessage" class="muted" role="status" aria-live="polite">نستكمل تسجيل الدخول بأمان…</p>
+<a id="callbackAction" class="btn full" href="login.html" hidden>الانتقال لتسجيل الدخول</a>
+</section></main>
+<script>
+(async function(){
+ const message=document.getElementById('callbackMessage');
+ const action=document.getElementById('callbackAction');
+ try{
+   await window.sfaReady;
+   // Supabase processes the confirmation code/hash on client initialization.
+   let sessionResult=await db.auth.getSession();
+   let session=sessionResult.data&&sessionResult.data.session;
+   if(!session && location.search.includes('code=')){
+     const code=new URLSearchParams(location.search).get('code');
+     if(code){const exchanged=await db.auth.exchangeCodeForSession(code);if(exchanged.error)throw exchanged.error;session=exchanged.data.session;}
+   }
+   if(!session){throw new Error('لم يتم العثور على جلسة دخول. تأكد من تأكيد البريد ثم سجّل الدخول.');}
+   const {data:profile,error}=await db.from('profiles').select('role').eq('id',session.user.id).maybeSingle();
+   if(error)throw error;
+   if(!profile||profile.role!=='student')throw new Error('الحساب غير مهيأ كحساب طالب.');
+   sessionStorage.setItem('sfaToast','تم تأكيد البريد وتسجيل الدخول بنجاح.');
+   location.replace('my-courses.html');
+ }catch(err){
+   console.error('Auth callback:',err);
+   message.textContent=err.message||'تعذر إكمال تسجيل الدخول. يمكنك تسجيل الدخول يدويًا.';
+   action.hidden=false;
+ }
+})();
+</script></body></html>
